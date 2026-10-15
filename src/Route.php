@@ -117,9 +117,7 @@ class Route
 
 	private function withMethods(string ...$args): self
 	{
-		/** @var list<string> $methods */
-		$methods = array_map(static fn(string $method): string => strtoupper($method), $args);
-		$this->methods = $methods;
+		$this->methods = array_values(array_map(static fn(string $method): string => strtoupper($method), $args));
 
 		return $this;
 	}

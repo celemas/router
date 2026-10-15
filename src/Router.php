@@ -171,7 +171,6 @@ class Router implements RouteAdder
 			}
 		}
 
-		/** @var list<string> $allowedMethods */
 		$allowedMethods = [];
 
 		foreach ($this->routes as $method => $routes) {

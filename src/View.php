@@ -102,7 +102,10 @@ final class View
 		return $this->attributes->get($filter);
 	}
 
-	/** @return Closure|array{class-string, string} */
+	/**
+	 * @param Closure|array<array-key, mixed>|string $view
+	 * @return Closure|array{class-string, string}
+	 */
 	private function prepareView(callable|string|array $view): Closure|array
 	{
 		if (is_callable($view)) {
@@ -184,11 +187,11 @@ final class View
 	 * - Exceptions thrown while constructing dependencies bubble unchanged.
 	 * - Otherwise fail.
 	 *
+	 * @return array<string, mixed>
 	 * @psalm-suppress MixedAssignment -- $args values are mixed
 	 */
 	private function getArgs(ReflectionFunctionAbstract $rf, Request $request): array
 	{
-		/** @var array<string, mixed> $args */
 		$args = [];
 		$params = $rf->getParameters();
 		$errMsg = 'View parameters cannot be resolved. Details: ';

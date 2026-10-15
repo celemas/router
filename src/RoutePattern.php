@@ -19,6 +19,7 @@ final readonly class RoutePattern
 	/** @var list<RouteToken> */
 	private array $tokens;
 
+	/** @var non-empty-string */
 	private string $regex;
 
 	public function __construct(string $pattern)
@@ -47,7 +48,6 @@ final readonly class RoutePattern
 	{
 		$path = $path === '' ? '/' : $path;
 
-		/** @psalm-suppress ArgumentTypeCoercion -- route regexes are compiled as non-empty strings */
 		if (preg_match($this->regex, $path, $matches) !== 1) {
 			return null;
 		}
