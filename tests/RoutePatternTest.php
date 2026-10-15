@@ -6,7 +6,7 @@ namespace Celema\Router\Tests;
 
 use Celema\Router\Exception\ValueError;
 use Celema\Router\RoutePattern;
-use Celema\Router\RouteToken;
+use Celema\Router\RouteTokenType;
 
 final class RoutePatternTest extends TestCase
 {
@@ -17,14 +17,14 @@ final class RoutePatternTest extends TestCase
 
 		$this->assertSame('/albums/{year:\d{2,4}}/...slug', $pattern->pattern());
 		$this->assertCount(4, $tokens);
-		$this->assertSame(RouteToken::LITERAL, $tokens[0]->type());
+		$this->assertSame(RouteTokenType::Literal, $tokens[0]->type());
 		$this->assertSame('/albums/', $tokens[0]->value());
-		$this->assertSame(RouteToken::PARAMETER, $tokens[1]->type());
+		$this->assertSame(RouteTokenType::Parameter, $tokens[1]->type());
 		$this->assertSame('year', $tokens[1]->name());
 		$this->assertSame('\d{2,4}', $tokens[1]->constraint());
-		$this->assertSame(RouteToken::LITERAL, $tokens[2]->type());
+		$this->assertSame(RouteTokenType::Literal, $tokens[2]->type());
 		$this->assertSame('/', $tokens[2]->value());
-		$this->assertSame(RouteToken::REMAINDER, $tokens[3]->type());
+		$this->assertSame(RouteTokenType::Remainder, $tokens[3]->type());
 		$this->assertSame('slug', $tokens[3]->name());
 	}
 

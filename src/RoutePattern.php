@@ -82,9 +82,9 @@ final readonly class RoutePattern
 
 		foreach ($this->tokens as $token) {
 			$path .= match ($token->type()) {
-				RouteToken::LITERAL => $token->value(),
-				RouteToken::PARAMETER => $this->generateParameter($token, $params),
-				RouteToken::REMAINDER => $this->generateRemainder($token, $params),
+				RouteTokenType::Literal => $token->value(),
+				RouteTokenType::Parameter => $this->generateParameter($token, $params),
+				RouteTokenType::Remainder => $this->generateRemainder($token, $params),
 			};
 		}
 
@@ -297,9 +297,9 @@ final readonly class RoutePattern
 
 		foreach ($tokens as $token) {
 			$regex .= match ($token->type()) {
-				RouteToken::LITERAL => preg_quote($token->value(), '~'),
-				RouteToken::PARAMETER => $this->compileParameter($token),
-				RouteToken::REMAINDER => $this->compileRemainder($token),
+				RouteTokenType::Literal => preg_quote($token->value(), '~'),
+				RouteTokenType::Parameter => $this->compileParameter($token),
+				RouteTokenType::Remainder => $this->compileRemainder($token),
 			};
 		}
 
