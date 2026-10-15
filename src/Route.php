@@ -60,31 +60,31 @@ class Route
 			throw new ValueError('Route method list cannot be empty.');
 		}
 
-		return new self($pattern, $view, $name)->withMethods(...array_values($methods));
+		return new self($pattern, $view, $name)->withMethods(array_values($methods));
 	}
 
 	/** @param callable|list{string, string}|non-empty-string $view */
 	public static function get(string $pattern, callable|array|string $view, string $name = ''): self
 	{
-		return new self($pattern, $view, $name)->withMethods('GET');
+		return new self($pattern, $view, $name)->withMethods(['GET']);
 	}
 
 	/** @param callable|list{string, string}|non-empty-string $view */
 	public static function post(string $pattern, callable|array|string $view, string $name = ''): self
 	{
-		return new self($pattern, $view, $name)->withMethods('POST');
+		return new self($pattern, $view, $name)->withMethods(['POST']);
 	}
 
 	/** @param callable|list{string, string}|non-empty-string $view */
 	public static function put(string $pattern, callable|array|string $view, string $name = ''): self
 	{
-		return new self($pattern, $view, $name)->withMethods('PUT');
+		return new self($pattern, $view, $name)->withMethods(['PUT']);
 	}
 
 	/** @param callable|list{string, string}|non-empty-string $view */
 	public static function patch(string $pattern, callable|array|string $view, string $name = ''): self
 	{
-		return new self($pattern, $view, $name)->withMethods('PATCH');
+		return new self($pattern, $view, $name)->withMethods(['PATCH']);
 	}
 
 	/** @param callable|list{string, string}|non-empty-string $view */
@@ -93,13 +93,13 @@ class Route
 		callable|array|string $view,
 		string $name = '',
 	): self {
-		return new self($pattern, $view, $name)->withMethods('DELETE');
+		return new self($pattern, $view, $name)->withMethods(['DELETE']);
 	}
 
 	/** @param callable|list{string, string}|non-empty-string $view */
 	public static function head(string $pattern, callable|array|string $view, string $name = ''): self
 	{
-		return new self($pattern, $view, $name)->withMethods('HEAD');
+		return new self($pattern, $view, $name)->withMethods(['HEAD']);
 	}
 
 	/** @param callable|list{string, string}|non-empty-string $view */
@@ -108,12 +108,13 @@ class Route
 		callable|array|string $view,
 		string $name = '',
 	): self {
-		return new self($pattern, $view, $name)->withMethods('OPTIONS');
+		return new self($pattern, $view, $name)->withMethods(['OPTIONS']);
 	}
 
-	private function withMethods(string ...$args): self
+	/** @param list<string> $methods */
+	private function withMethods(array $methods): self
 	{
-		$this->methods = array_values(array_map(static fn(string $method): string => strtoupper($method), $args));
+		$this->methods = array_map(static fn(string $method): string => strtoupper($method), $methods);
 
 		return $this;
 	}
