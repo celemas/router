@@ -2,7 +2,9 @@
 
 ## [Unreleased](https://codefloe.com/celema/router/compare/0.5.1...HEAD)
 
-No notable changes since the last release.
+### Changed
+
+- Require `celema/wire` 0.9.
 
 ## [0.5.1](https://codefloe.com/celema/router/src/tag/0.5.1) (2026-10-06)
 
