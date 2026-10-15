@@ -559,4 +559,23 @@ class RouterTest extends TestCase
 		$router->addRoute(new Route('/', static fn() => null, 'index'));
 		$router->addRoute(new Route('albums', static fn() => null, 'index'));
 	}
+
+	#[TestDox('Route named "0" generates its URL')]
+	public function testRouteNamedZero(): void
+	{
+		$router = new Router();
+		$router->get('/zero', static fn() => null, '0');
+
+		$this->assertSame('/zero', $router->url('0'));
+	}
+
+	#[TestDox('Duplicate route name "0"')]
+	public function testDuplicateRouteNameZero(): void
+	{
+		$this->throws(RuntimeException::class, 'Duplicate route name: 0');
+
+		$router = new Router();
+		$router->addRoute(new Route('/', static fn() => null, '0'));
+		$router->addRoute(new Route('albums', static fn() => null, '0'));
+	}
 }

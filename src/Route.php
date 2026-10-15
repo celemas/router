@@ -30,7 +30,7 @@ class Route
 	 *
 	 * @param callable|list{string, string}|non-empty-string $view The callable view. Can be a closure, an invokable object or any other callable
 	 *
-	 * @param string $name The name of the route. If not given the pattern will be hashed and used as name.
+	 * @param string $name The name of the route, used to generate its URL. Routes without a name cannot be looked up.
 	 */
 	public function __construct(
 		protected string $pattern,

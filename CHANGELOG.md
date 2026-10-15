@@ -6,6 +6,10 @@
 
 - Require `celema/wire` 0.9.
 
+### Fixed
+
+- A route named `"0"` is registered under its name, so `Router::url('0')` finds it and a second route with that name is rejected as a duplicate. Before, the name was ignored.
+
 ## [0.5.1](https://codefloe.com/celema/router/src/tag/0.5.1) (2026-10-06)
 
 ### Fixed

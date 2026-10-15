@@ -52,7 +52,7 @@ class Router implements RouteAdder
 			$this->routes[self::ANY][] = $route;
 		}
 
-		if ($name) {
+		if ($name !== '') {
 			if (array_key_exists($name, $this->names)) {
 				throw new RuntimeException('Duplicate route name: ' . $name);
 			}
