@@ -259,9 +259,9 @@ class RouteTest extends TestCase
 
 		$this->assertCount(4, $middleware);
 		$this->assertTrue(array_is_list($middleware));
-		$this->assertInstanceof(TestMiddleware1::class, $middleware[0]);
-		$this->assertInstanceof(TestMiddleware2::class, $middleware[1]);
-		$this->assertInstanceof(TestMiddleware1::class, $middleware[2]);
-		$this->assertInstanceof(TestMiddleware2::class, $middleware[3]);
+		$this->assertInstanceOf(TestMiddleware1::class, $middleware[0]);
+		$this->assertInstanceOf(TestMiddleware2::class, $middleware[1]);
+		$this->assertInstanceOf(TestMiddleware1::class, $middleware[2]);
+		$this->assertInstanceOf(TestMiddleware2::class, $middleware[3]);
 	}
 }

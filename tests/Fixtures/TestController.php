@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Celema\Router\Tests\Fixtures;
 
-use Psr\Http\Message\ResponseFactoryInterface as Factory;
-use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
 class TestController
@@ -30,23 +28,6 @@ class TestController
 	public function arrayView(): array
 	{
 		return ['success' => true];
-	}
-
-	public function middlewareView(Factory $factory): Response
-	{
-		$response = $factory->createResponse->withHeader('Content-Type', 'text/html');
-		$response->getBody()->write('view');
-
-		return $response;
-	}
-
-	#[TestMiddleware1]
-	public function attributedMiddlewareView(Factory $factory): Response
-	{
-		$response = $factory->createResponse->withHeader('Content-Type', 'text/html');
-		$response->getBody()->write(' attribute-string');
-
-		return $response;
 	}
 
 	public function routeParams(string $string, float $float, Request $request, int $int): array

@@ -55,8 +55,8 @@ class DispatcherTest extends TestCase
 		$handlers = $dispatcher->beforeHandlers();
 
 		$this->assertSame(2, count($handlers));
-		$this->assertInstanceof(TestBeforeFirst::class, $handlers[0]);
-		$this->assertInstanceof(TestBeforeSecond::class, $handlers[1]);
+		$this->assertInstanceOf(TestBeforeFirst::class, $handlers[0]);
+		$this->assertInstanceOf(TestBeforeSecond::class, $handlers[1]);
 	}
 
 	public function testAddAfterHandlers(): void
@@ -68,8 +68,8 @@ class DispatcherTest extends TestCase
 		$handlers = $dispatcher->afterHandlers();
 
 		$this->assertSame(2, count($handlers));
-		$this->assertInstanceof(TestAfterRendererText::class, $handlers[0]);
-		$this->assertInstanceof(TestAfterAddText::class, $handlers[1]);
+		$this->assertInstanceOf(TestAfterRendererText::class, $handlers[0]);
+		$this->assertInstanceOf(TestAfterAddText::class, $handlers[1]);
 	}
 
 	public function testDispatchUsesMatchParamsWithoutLeaking(): void

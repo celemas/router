@@ -16,6 +16,7 @@ use Celema\Router\Tests\Fixtures\TestBeforeFirst;
 use Celema\Router\Tests\Fixtures\TestBeforeReplace;
 use Celema\Router\Tests\Fixtures\TestBeforeSecond;
 use Celema\Router\Tests\Fixtures\TestBeforeThird;
+use Celema\Router\Tests\Fixtures\TestController;
 use Celema\Router\View;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -28,8 +29,8 @@ class BeforeAfterTest extends TestCase
 		$route->before(new TestBeforeFirst())->before(new TestBeforeSecond());
 		$handlers = $route->beforeHandlers();
 
-		$this->assertInstanceof(TestBeforeFirst::class, $handlers[0]);
-		$this->assertInstanceof(TestBeforeSecond::class, $handlers[1]);
+		$this->assertInstanceOf(TestBeforeFirst::class, $handlers[0]);
+		$this->assertInstanceOf(TestBeforeSecond::class, $handlers[1]);
 	}
 
 	public function testRouteAfterHandlers(): void
@@ -38,8 +39,8 @@ class BeforeAfterTest extends TestCase
 		$route->after(new TestAfterRendererText($this->responseFactory()))->after(new TestAfterAddText());
 		$handlers = $route->afterHandlers();
 
-		$this->assertInstanceof(TestAfterRendererText::class, $handlers[0]);
-		$this->assertInstanceof(TestAfterAddText::class, $handlers[1]);
+		$this->assertInstanceOf(TestAfterRendererText::class, $handlers[0]);
+		$this->assertInstanceOf(TestAfterAddText::class, $handlers[1]);
 	}
 
 	public function testRouteAfterHandlersReplace(): void
@@ -52,8 +53,8 @@ class BeforeAfterTest extends TestCase
 			->after(new TestAfterRendererJson($factory));
 		$handlers = $route->afterHandlers();
 
-		$this->assertInstanceof(TestAfterRendererJson::class, $handlers[0]);
-		$this->assertInstanceof(TestAfterAddText::class, $handlers[1]);
+		$this->assertInstanceOf(TestAfterRendererJson::class, $handlers[0]);
+		$this->assertInstanceOf(TestAfterAddText::class, $handlers[1]);
 	}
 
 	public function testGroupAfterHandler(): void
@@ -77,18 +78,18 @@ class BeforeAfterTest extends TestCase
 		});
 
 		$route = $router->match($this->request(method: 'GET', uri: '/albums/human'))->route();
-		$this->assertInstanceof(TestAfterRendererJson::class, $route->afterHandlers()[0]);
-		$this->assertInstanceof(TestAfterAddHeader::class, $route->afterHandlers()[1]);
-		$this->assertInstanceof(TestAfterAddText::class, $route->afterHandlers()[2]);
+		$this->assertInstanceOf(TestAfterRendererJson::class, $route->afterHandlers()[0]);
+		$this->assertInstanceOf(TestAfterAddHeader::class, $route->afterHandlers()[1]);
+		$this->assertInstanceOf(TestAfterAddText::class, $route->afterHandlers()[2]);
 
 		$route = $router->match($this->request(method: 'GET', uri: '/albums/home'))->route();
-		$this->assertInstanceof(TestAfterRendererText::class, $route->afterHandlers()[0]);
-		$this->assertInstanceof(TestAfterAddHeader::class, $route->afterHandlers()[1]);
+		$this->assertInstanceOf(TestAfterRendererText::class, $route->afterHandlers()[0]);
+		$this->assertInstanceOf(TestAfterAddHeader::class, $route->afterHandlers()[1]);
 		$this->assertFalse(isset($route->afterHandlers()[2]));
 
 		$route = $router->match($this->request(method: 'GET', uri: '/albums'))->route();
-		$this->assertInstanceof(TestAfterRendererJson::class, $route->afterHandlers()[0]);
-		$this->assertInstanceof(TestAfterAddHeader::class, $route->afterHandlers()[1]);
+		$this->assertInstanceOf(TestAfterRendererJson::class, $route->afterHandlers()[0]);
+		$this->assertInstanceOf(TestAfterAddHeader::class, $route->afterHandlers()[1]);
 		$this->assertFalse(isset($route->afterHandlers()[2]));
 	}
 
@@ -113,18 +114,18 @@ class BeforeAfterTest extends TestCase
 		});
 
 		$route = $router->match($this->request(method: 'GET', uri: '/albums/human'))->route();
-		$this->assertInstanceof(TestBeforeFirst::class, $route->beforeHandlers()[0]);
-		$this->assertInstanceof(TestBeforeSecond::class, $route->beforeHandlers()[1]);
-		$this->assertInstanceof(TestBeforeThird::class, $route->beforeHandlers()[2]);
+		$this->assertInstanceOf(TestBeforeFirst::class, $route->beforeHandlers()[0]);
+		$this->assertInstanceOf(TestBeforeSecond::class, $route->beforeHandlers()[1]);
+		$this->assertInstanceOf(TestBeforeThird::class, $route->beforeHandlers()[2]);
 
 		$route = $router->match($this->request(method: 'GET', uri: '/albums/home'))->route();
-		$this->assertInstanceof(TestBeforeReplace::class, $route->beforeHandlers()[0]);
-		$this->assertInstanceof(TestBeforeSecond::class, $route->beforeHandlers()[1]);
+		$this->assertInstanceOf(TestBeforeReplace::class, $route->beforeHandlers()[0]);
+		$this->assertInstanceOf(TestBeforeSecond::class, $route->beforeHandlers()[1]);
 		$this->assertFalse(isset($route->beforeHandlers()[2]));
 
 		$route = $router->match($this->request(method: 'GET', uri: '/albums'))->route();
-		$this->assertInstanceof(TestBeforeFirst::class, $route->beforeHandlers()[0]);
-		$this->assertInstanceof(TestBeforeSecond::class, $route->beforeHandlers()[1]);
+		$this->assertInstanceOf(TestBeforeFirst::class, $route->beforeHandlers()[0]);
+		$this->assertInstanceOf(TestBeforeSecond::class, $route->beforeHandlers()[1]);
 		$this->assertFalse(isset($route->beforeHandlers()[2]));
 	}
 

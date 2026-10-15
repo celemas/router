@@ -25,7 +25,7 @@ class ViewHandlerTest extends TestCase
 		});
 		$route->match('/');
 		$view = new View($this->routeMatch($route), null);
-		$handler = new ViewHandler($view, [], []);
+		$handler = new ViewHandler($view, []);
 		$response = $handler->handle($this->request());
 
 		$this->assertSame('Celema PSR Response', (string) $response->getBody());
@@ -51,7 +51,7 @@ class ViewHandlerTest extends TestCase
 		});
 		$route->match('/');
 		$view = new View($this->routeMatch($route), null);
-		$handler = new ViewHandler($view, [], []);
+		$handler = new ViewHandler($view, []);
 		$response = $handler->handle($this->request());
 
 		$this->assertSame('Celema PSR Response', (string) $response->getBody());
@@ -64,7 +64,7 @@ class ViewHandlerTest extends TestCase
 
 		$route = new Route('/', [TestController::class, 'wrongReturnType']);
 		$view = new View($this->routeMatch($route), null);
-		$handler = new ViewHandler($view, [], []);
+		$handler = new ViewHandler($view, []);
 		$handler->handle($this->request());
 	}
 }
