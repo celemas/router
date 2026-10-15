@@ -51,18 +51,14 @@ final class View
 	{
 		$closure = $this->getClosure($request);
 
-		/** @var list<Before> $beforeAttributes */
-		$beforeAttributes = $this->attributes(Before::class);
-		foreach ($this->mergeBeforeHandlers($beforeAttributes) as $handler) {
+		foreach ($this->mergeBeforeHandlers($this->attributes(Before::class)) as $handler) {
 			$request = $handler->handle($request);
 		}
 
 		/** @psalm-suppress MixedAssignment -- views may return arbitrary data for after handlers */
 		$result = $closure(...$this->getArgs(getReflectionFunction($closure), $request));
 
-		/** @var list<After> $afterAttributes */
-		$afterAttributes = $this->attributes(After::class);
-		foreach ($this->mergeAfterHandlers($afterAttributes) as $handler) {
+		foreach ($this->mergeAfterHandlers($this->attributes(After::class)) as $handler) {
 			/** @psalm-suppress MixedAssignment -- after handlers may transform arbitrary data */
 			$result = $handler->handle($result);
 		}
@@ -80,7 +76,11 @@ final class View
 		);
 	}
 
-	/** @param ?class-string $filter */
+	/**
+	 * @template T of object
+	 * @param ?class-string<T> $filter
+	 * @return ($filter is null ? list<object> : list<T>)
+	 */
 	public function attributes(?string $filter = null): array
 	{
 		if (!isset($this->attributes)) {
@@ -293,12 +293,9 @@ final class View
 	/** @return list<Middleware> */
 	public function middleware(): array
 	{
-		/** @var list<Middleware> $middlewareAttributes */
-		$middlewareAttributes = $this->attributes(Middleware::class);
-
 		return array_merge(
 			$this->match->route()->getMiddleware(),
-			$middlewareAttributes,
+			$this->attributes(Middleware::class),
 		);
 	}
 }

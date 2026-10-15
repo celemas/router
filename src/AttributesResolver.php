@@ -16,9 +16,10 @@ use ReflectionObject;
 /** @internal */
 final class AttributesResolver
 {
+	/** @var list<object> */
 	private readonly array $attributes;
 
-	/** @param list<ReflectionClass|ReflectionFunctionAbstract> $reflectors */
+	/** @param list<ReflectionClass<object>|ReflectionFunctionAbstract> $reflectors */
 	public function __construct(
 		array $reflectors,
 		protected readonly ?Container $container,
@@ -33,7 +34,11 @@ final class AttributesResolver
 		);
 	}
 
-	/** @param ?class-string $filter */
+	/**
+	 * @template T of object
+	 * @param ?class-string<T> $filter
+	 * @return ($filter is null ? list<object> : list<T>)
+	 */
 	public function get(?string $filter = null): array
 	{
 		if ($filter) {

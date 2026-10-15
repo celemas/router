@@ -45,7 +45,6 @@ class ViewTest extends TestCase
 		);
 		$view = new View($this->routeMatch($route), null);
 
-		/** @var TestCallableAttribute $attr */
 		$attr = $view->attributes(TestCallableAttribute::class)[0];
 		$this->assertTrue($attr->initialized);
 	}
