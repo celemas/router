@@ -7,11 +7,7 @@ namespace Celema\Router;
 use Celema\Router\Exception\ValueError;
 use Closure;
 
-/**
- * @psalm-api
- *
- * @psalm-type View = callable|list{string, string}|non-empty-string
- */
+/** @psalm-api */
 class Route
 {
 	use AddsBeforeAfter;
