@@ -13,10 +13,7 @@
 	"autoload": {
 		"psr-4": {
 			"Celema\\Router\\": "src/"
-		},
-		"files": [
-			"src/Utils.php"
-		]
+		}
 	},
 	"autoload-dev": {
 		"psr-4": {

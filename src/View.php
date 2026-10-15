@@ -14,6 +14,7 @@ use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Psr\Http\Server\MiddlewareInterface as Middleware;
 use ReflectionClass;
+use ReflectionFunction;
 use ReflectionFunctionAbstract;
 use ReflectionMethod;
 use ReflectionNamedType;
@@ -56,7 +57,7 @@ final class View
 		}
 
 		/** @psalm-suppress MixedAssignment -- views may return arbitrary data for after handlers */
-		$result = $closure(...$this->getArgs(getReflectionFunction($closure), $request));
+		$result = $closure(...$this->getArgs(new ReflectionFunction($closure), $request));
 
 		foreach ($this->mergeAfterHandlers($this->attributes(After::class)) as $handler) {
 			/** @psalm-suppress MixedAssignment -- after handlers may transform arbitrary data */
@@ -86,7 +87,7 @@ final class View
 		if (!isset($this->attributes)) {
 			if ($this->view instanceof Closure) {
 				$this->attributes = new AttributesResolver(
-					[getReflectionFunction($this->view)],
+					[new ReflectionFunction($this->view)],
 					$this->container,
 				);
 			} else {
