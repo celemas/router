@@ -311,6 +311,7 @@ class RouterTest extends TestCase
 		$route = Route::get('/', static fn() => null);
 		$router->addRoute($route);
 
+		$this->assertSame(['GET'], $route->methods());
 		$this->assertSame($route, $router->match($this->request('GET', '/'))->route());
 	}
 
@@ -321,6 +322,7 @@ class RouterTest extends TestCase
 		$route = Route::head('/', static fn() => null);
 		$router->addRoute($route);
 
+		$this->assertSame(['HEAD'], $route->methods());
 		$this->assertSame($route, $router->match($this->request('HEAD', '/'))->route());
 	}
 
@@ -367,6 +369,7 @@ class RouterTest extends TestCase
 		$route = Route::put('/', static fn() => null);
 		$router->addRoute($route);
 
+		$this->assertSame(['PUT'], $route->methods());
 		$this->assertSame($route, $router->match($this->request('PUT', '/'))->route());
 	}
 
@@ -377,6 +380,7 @@ class RouterTest extends TestCase
 		$route = Route::post('/', static fn() => null);
 		$router->addRoute($route);
 
+		$this->assertSame(['POST'], $route->methods());
 		$this->assertSame($route, $router->match($this->request('POST', '/'))->route());
 	}
 
@@ -387,6 +391,7 @@ class RouterTest extends TestCase
 		$route = Route::patch('/', static fn() => null);
 		$router->addRoute($route);
 
+		$this->assertSame(['PATCH'], $route->methods());
 		$this->assertSame($route, $router->match($this->request('PATCH', '/'))->route());
 	}
 
@@ -397,6 +402,7 @@ class RouterTest extends TestCase
 		$route = Route::delete('/', static fn() => null);
 		$router->addRoute($route);
 
+		$this->assertSame(['DELETE'], $route->methods());
 		$this->assertSame($route, $router->match($this->request('DELETE', '/'))->route());
 	}
 
@@ -407,6 +413,7 @@ class RouterTest extends TestCase
 		$route = Route::options('/', static fn() => null);
 		$router->addRoute($route);
 
+		$this->assertSame(['OPTIONS'], $route->methods());
 		$this->assertSame($route, $router->match($this->request('OPTIONS', '/'))->route());
 	}
 
