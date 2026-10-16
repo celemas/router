@@ -293,111 +293,35 @@ class GroupTest extends TestCase
 		$this->assertSame([$mw2, $mw3], $route->getMiddleware());
 	}
 
-	public function testRegisterIsIdempotent(): void
-	{
-		$router = new Router();
-		$group = Group::make(
-			'/albums',
-			static function (Group $group): void {
-				$group->get('', [TestController::class, 'textView'], 'index');
-			},
-			'albums.',
-		);
-
-		$group->register($router);
-		$group->register($router);
-
-		$this->assertSame('/albums', $router->url('albums.index'));
-	}
-
-	public function testFailAddingRouteAfterRegister(): void
+	public function testFailAddingRouteAfterCallback(): void
 	{
 		$this->throws(RuntimeException::class, 'Cannot modify group outside the group callback.');
 
-		$router = new Router();
-		$group = Group::make('/albums', static function (Group $group): void {}, 'albums.');
-		$group->register($router);
-		$group->get('/late', static fn() => 'late', 'late');
+		$this->closedGroup()->get('/late', static fn() => 'late', 'late');
 	}
 
-	public function testFailAddingGroupAfterRegister(): void
+	public function testFailAddingGroupAfterCallback(): void
 	{
 		$this->throws(RuntimeException::class, 'Cannot modify group outside the group callback.');
 
-		$router = new Router();
-		$group = Group::make('/albums', static function (Group $group): void {}, 'albums.');
-		$group->register($router);
-		$group->group('/late', static function (Group $group): void {});
+		$this->closedGroup()->group('/late', static function (Group $group): void {});
 	}
 
-	public function testFailConfiguringGroupBeforeRegister(): void
+	public function testFailConfiguringGroupAfterCallback(): void
 	{
-		$this->assertGroupConfigFails(
-			static fn(Group $group): Group => $group->middleware(new TestMiddleware1()),
-			false,
-		);
-		$this->assertGroupConfigFails(
-			static fn(Group $group): Group => $group->before(new TestBeforeFirst()),
-			false,
-		);
-		$this->assertGroupConfigFails(
-			static fn(Group $group): Group => $group->after(new TestAfterAddText()),
-			false,
-		);
+		$this->assertGroupConfigFails(static fn(Group $group): Group => $group->middleware(new TestMiddleware1()));
+		$this->assertGroupConfigFails(static fn(Group $group): Group => $group->before(new TestBeforeFirst()));
+		$this->assertGroupConfigFails(static fn(Group $group): Group => $group->after(new TestAfterAddText()));
 		$this->assertGroupConfigFails(
 			static fn(Group $group): Group => $group->controller(TestController::class),
-			false,
 		);
-	}
-
-	public function testFailConfiguringGroupAfterRegister(): void
-	{
-		$this->assertGroupConfigFails(
-			static fn(Group $group): Group => $group->middleware(new TestMiddleware1()),
-			true,
-		);
-		$this->assertGroupConfigFails(
-			static fn(Group $group): Group => $group->before(new TestBeforeFirst()),
-			true,
-		);
-		$this->assertGroupConfigFails(
-			static fn(Group $group): Group => $group->after(new TestAfterAddText()),
-			true,
-		);
-		$this->assertGroupConfigFails(
-			static fn(Group $group): Group => $group->controller(TestController::class),
-			true,
-		);
-	}
-
-	public function testFailAddingRouteBeforeRegister(): void
-	{
-		$this->throws(RuntimeException::class, 'Cannot modify group outside the group callback.');
-
-		$group = Group::make('/albums', static function (Group $group): void {}, 'test:');
-		$group->addRoute(Route::get('/', static fn() => ''));
-	}
-
-	public function testFailAddingGroupBeforeRegister(): void
-	{
-		$this->throws(RuntimeException::class, 'Cannot modify group outside the group callback.');
-
-		$group = Group::make('/albums', static function (Group $group): void {}, 'test:');
-		$group->group('/photos', static function (Group $group): void {});
 	}
 
 	/** @param Closure(Group): mixed $configure */
-	private function assertGroupConfigFails(Closure $configure, bool $register): void
+	private function assertGroupConfigFails(Closure $configure): void
 	{
-		$router = new Router();
-		$group = Group::make('/albums', static function (Group $group): void {}, 'albums.');
-
-		if ($register) {
-			$group->register($router);
-		}
-
 		try {
-			$configure($group);
+			$configure($this->closedGroup());
 		} catch (RuntimeException $e) {
 			$this->assertSame('Cannot modify group outside the group callback.', $e->getMessage());
 
@@ -405,6 +329,21 @@ class GroupTest extends TestCase
 		}
 
 		$this->fail('Group configuration did not fail.');
+	}
+
+	private function closedGroup(): Group
+	{
+		$captured = null;
+		new Router()->group(
+			'/albums',
+			static function (Group $group) use (&$captured): void {
+				$captured = $group;
+			},
+			'albums.',
+		);
+		$this->assertInstanceOf(Group::class, $captured);
+
+		return $captured;
 	}
 
 	public function testGroupIsClosedAfterItsCallbackThrows(): void

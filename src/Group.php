@@ -24,9 +24,7 @@ final class Group implements RouteAdder
 	/** @var list<Route|Group> */
 	private array $entries = [];
 
-	private ?RouteAdder $routeAdder = null;
 	private ?string $controller = null;
-	private bool $registered = false;
 	private bool $collecting = false;
 
 	/**
@@ -34,34 +32,20 @@ final class Group implements RouteAdder
 	 * so the router controls registration, ordering, and group finalization.
 	 */
 	private function __construct(
-		private string $patternPrefix,
-		private Closure $createClosure,
-		private string $namePrefix = '',
+		private readonly RouteAdder $routeAdder,
+		private readonly string $patternPrefix,
+		private readonly Closure $createClosure,
+		private readonly string $namePrefix,
 	) {}
 
-	/**
-	 * Advanced escape hatch for route providers that must build a detached group.
-	 * Prefer Router::group() for normal route definitions.
-	 *
-	 * Order matters: define routes inside the make() callback, then register the
-	 * group with a router or parent group. Calling route helpers after register()
-	 * throws because group finalization already happened.
-	 *
-	 * Example:
-	 *
-	 *     $group = Group::make('/api', static function (Group $api): void {
-	 *         $api->get('/health', static fn() => 'ok', 'health');
-	 *     }, 'api.');
-	 *     $group->register($router);
-	 *
-	 * @internal
-	 */
-	public static function make(
+	/** @internal */
+	public static function register(
+		RouteAdder $adder,
 		string $patternPrefix,
 		Closure $createClosure,
 		string $namePrefix = '',
-	): self {
-		return new self($patternPrefix, $createClosure, $namePrefix);
+	): void {
+		new self($adder, $patternPrefix, $createClosure, $namePrefix)->collect();
 	}
 
 	public function controller(string $controller): static
@@ -109,18 +93,11 @@ final class Group implements RouteAdder
 		string $namePrefix = '',
 	): void {
 		$this->assertCollecting();
-		$this->entries[] = self::make($patternPrefix, $createClosure, $namePrefix);
+		$this->entries[] = new self($this, $patternPrefix, $createClosure, $namePrefix);
 	}
 
-	/** @internal */
-	public function register(RouteAdder $adder): void
+	private function collect(): void
 	{
-		if ($this->registered) {
-			return;
-		}
-
-		$this->registered = true;
-		$this->routeAdder = $adder;
 		$this->collecting = true;
 
 		try {
@@ -133,7 +110,7 @@ final class Group implements RouteAdder
 			if ($entry instanceof Route) {
 				$this->forwardRoute($entry);
 			} else {
-				$entry->register($this);
+				$entry->collect();
 			}
 		}
 	}
@@ -145,12 +122,18 @@ final class Group implements RouteAdder
 		}
 	}
 
-	private function receive(Route $route): Route
+	private function forwardRoute(Route $route): void
 	{
-		return $this->forwardRoute($route);
+		$this->applyTo($route);
+
+		if ($this->routeAdder instanceof self) {
+			$this->routeAdder->forwardRoute($route);
+		} else {
+			$this->routeAdder->addRoute($route);
+		}
 	}
 
-	private function forwardRoute(Route $route): Route
+	private function applyTo(Route $route): void
 	{
 		$route->prefix($this->patternPrefix, $this->namePrefix);
 
@@ -161,13 +144,5 @@ final class Group implements RouteAdder
 		$route->replaceMiddleware(array_merge($this->middleware, $route->getMiddleware()));
 		$route->setBeforeHandlers($this->mergeBeforeHandlers($route->beforeHandlers()));
 		$route->setAfterHandlers($this->mergeAfterHandlers($route->afterHandlers()));
-
-		assert($this->routeAdder !== null, 'RouteAdder must be set before forwarding routes.');
-
-		if ($this->routeAdder instanceof self) {
-			return $this->routeAdder->receive($route);
-		}
-
-		return $this->routeAdder->addRoute($route);
 	}
 }

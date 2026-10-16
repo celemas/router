@@ -69,8 +69,7 @@ class Router implements RouteAdder
 		Closure $createClosure,
 		string $namePrefix = '',
 	): void {
-		$group = Group::make($patternPrefix, $createClosure, $namePrefix);
-		$group->register($this);
+		Group::register($this, $patternPrefix, $createClosure, $namePrefix);
 	}
 
 	public function addStatic(

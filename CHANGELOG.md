@@ -2,7 +2,9 @@
 
 ## [Unreleased](https://codefloe.com/celema/router/compare/0.6.0...HEAD)
 
-No notable changes since the last release.
+### Breaking
+
+- The internal `Group::make()` and `Group::register()` are replaced by an internal static `Group::register()` that runs the group callback and registers its routes in one step, so a group exists only inside its callback. Define groups with `group()` on a router, a group, or another `RouteAdder`.
 
 ## [0.6.0](https://codefloe.com/celema/router/src/tag/0.6.0) (2026-10-15)
 
