@@ -44,8 +44,8 @@ final class View
 		$route = $match->route();
 		$this->creator = new Creator($container);
 		$this->view = $this->prepareView($route->view());
-		$this->setBeforeHandlers($this->doMergeBeforeHandlers($beforeHandlers, $route->beforeHandlers()));
-		$this->setAfterHandlers($this->doMergeAfterHandlers($afterHandlers, $route->afterHandlers()));
+		$this->beforeHandlers = $this->doMergeBeforeHandlers($beforeHandlers, $route->beforeHandlers());
+		$this->afterHandlers = $this->doMergeAfterHandlers($afterHandlers, $route->afterHandlers());
 	}
 
 	public function execute(Request $request): Response

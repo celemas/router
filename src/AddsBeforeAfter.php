@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Celema\Router;
 
+/** @internal */
 trait AddsBeforeAfter
 {
 	/** @var list<Before> */
@@ -20,34 +21,10 @@ trait AddsBeforeAfter
 		return $this;
 	}
 
-	/**
-	 * @internal
-	 * @return list<Before>
-	 */
+	/** @return list<Before> */
 	public function beforeHandlers(): array
 	{
 		return $this->beforeHandlers;
-	}
-
-	/**
-	 * @internal
-	 * @param list<Before> $beforeHandlers
-	 * @return list<Before>
-	 */
-	public function mergeBeforeHandlers(array $beforeHandlers): array
-	{
-		return $this->doMergeBeforeHandlers($this->beforeHandlers, $beforeHandlers);
-	}
-
-	/**
-	 * @internal
-	 * @param list<Before> $beforeHandlers
-	 */
-	public function setBeforeHandlers(array $beforeHandlers): static
-	{
-		$this->beforeHandlers = $beforeHandlers;
-
-		return $this;
 	}
 
 	/** @psalm-api */
@@ -58,34 +35,28 @@ trait AddsBeforeAfter
 		return $this;
 	}
 
-	/**
-	 * @internal
-	 * @return list<After>
-	 */
+	/** @return list<After> */
 	public function afterHandlers(): array
 	{
 		return $this->afterHandlers;
 	}
 
 	/**
-	 * @internal
-	 * @param list<After> $afterHandlers
-	 * @return list<After>
+	 * @param list<Before> $beforeHandlers
+	 * @return list<Before>
 	 */
-	public function mergeAfterHandlers(array $afterHandlers): array
+	protected function mergeBeforeHandlers(array $beforeHandlers): array
 	{
-		return $this->doMergeAfterHandlers($this->afterHandlers, $afterHandlers);
+		return $this->doMergeBeforeHandlers($this->beforeHandlers, $beforeHandlers);
 	}
 
 	/**
-	 * @internal
 	 * @param list<After> $afterHandlers
+	 * @return list<After>
 	 */
-	public function setAfterHandlers(array $afterHandlers): static
+	protected function mergeAfterHandlers(array $afterHandlers): array
 	{
-		$this->afterHandlers = $afterHandlers;
-
-		return $this;
+		return $this->doMergeAfterHandlers($this->afterHandlers, $afterHandlers);
 	}
 
 	/**

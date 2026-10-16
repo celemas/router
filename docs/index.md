@@ -274,6 +274,18 @@ Middleware and handlers run in this order:
 5. View execution
 6. `After` handlers for rendering or response changes
 
+### Inspecting middleware and handlers
+
+`getMiddleware()`, `beforeHandlers()`, and `afterHandlers()` return what was added to a route or a dispatcher. A route defined in a group also lists the group's middleware and handlers. Attribute handlers are resolved when the view runs and are not included.
+
+```php
+$route = $router->match($request)->route();
+
+$route->getMiddleware();
+$route->beforeHandlers();
+$route->afterHandlers();
+```
+
 ## View arguments and return values
 
 Route parameters are passed to view arguments by name:
@@ -375,4 +387,4 @@ Use these classes and interfaces in application code:
 - `After`
 - route exceptions such as `NotFoundException`, `MethodNotAllowedException`, `InvalidArgumentException`, and `RuntimeException`
 
-Most applications only need `Router`, `Group`, `Dispatcher`, and `RoutingHandler`. Classes marked `@internal` are implementation details and may change without notice.
+Most applications only need `Router`, `Group`, `Dispatcher`, and `RoutingHandler`. Classes, traits, and methods marked `@internal` are implementation details and may change without notice.

@@ -6,6 +6,7 @@ namespace Celema\Router;
 
 use Psr\Http\Server\MiddlewareInterface as Middleware;
 
+/** @internal */
 trait AddsMiddleware
 {
 	/** @var list<Middleware> */
@@ -18,23 +19,9 @@ trait AddsMiddleware
 		return $this;
 	}
 
-	/**
-	 * @internal
-	 * @return list<Middleware>
-	 */
+	/** @return list<Middleware> */
 	public function getMiddleware(): array
 	{
 		return $this->middleware;
-	}
-
-	/**
-	 * @internal
-	 * @param list<Middleware> $middleware
-	 */
-	public function replaceMiddleware(array $middleware): static
-	{
-		$this->middleware = $middleware;
-
-		return $this;
 	}
 }

@@ -5,6 +5,12 @@
 ### Breaking
 
 - The internal `Group::make()` and `Group::register()` are replaced by an internal static `Group::register()` that runs the group callback and registers its routes in one step, so a group exists only inside its callback. Define groups with `group()` on a router, a group, or another `RouteAdder`.
+- The internal `setBeforeHandlers()`, `setAfterHandlers()`, and `replaceMiddleware()` exist only on `Route`; `Dispatcher` and `Group` no longer have them. `mergeBeforeHandlers()` and `mergeAfterHandlers()` are protected.
+- The `AddsBeforeAfter` and `AddsMiddleware` traits are internal.
+
+### Added
+
+- `getMiddleware()`, `beforeHandlers()`, and `afterHandlers()` of `Route` and `Dispatcher` are public. They return the middleware and handlers added to the route, including those of its groups, or to the dispatcher.
 
 ## [0.6.0](https://codefloe.com/celema/router/src/tag/0.6.0) (2026-10-15)
 

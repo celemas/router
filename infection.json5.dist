@@ -20,18 +20,16 @@
 	mutators: {
 		'@default': true,
 
-		// Visibility: the trait's merge helpers are public API of routes, groups
-		// and the dispatcher, and protected extension points for subclasses of
-		// the non-final Route and Router. View is internal and final.
+		// Visibility: the trait's merge helpers and the cache buster are
+		// protected extension points for subclasses of the non-final Route and
+		// Router. View is internal and final.
 		PublicVisibility: {
-			ignore: [
-				'Celema\\Router\\AddsBeforeAfter::mergeBeforeHandlers',
-				'Celema\\Router\\AddsBeforeAfter::mergeAfterHandlers',
-				'Celema\\Router\\View::paramInfo',
-			],
+			ignore: ['Celema\\Router\\View::paramInfo'],
 		},
 		ProtectedVisibility: {
 			ignore: [
+				'Celema\\Router\\AddsBeforeAfter::mergeBeforeHandlers',
+				'Celema\\Router\\AddsBeforeAfter::mergeAfterHandlers',
 				'Celema\\Router\\AddsBeforeAfter::doMergeBeforeHandlers',
 				'Celema\\Router\\AddsBeforeAfter::doMergeAfterHandlers',
 				'Celema\\Router\\Router::getCacheBuster',

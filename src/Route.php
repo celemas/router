@@ -6,6 +6,7 @@ namespace Celema\Router;
 
 use Celema\Router\Exception\ValueError;
 use Closure;
+use Psr\Http\Server\MiddlewareInterface as Middleware;
 
 /** @psalm-api */
 class Route
@@ -152,6 +153,39 @@ class Route
 		throw new ValueError(
 			'Cannot add controller to route action. Controller groups require bare method names.',
 		);
+	}
+
+	/**
+	 * @internal
+	 * @param list<Middleware> $middleware
+	 */
+	public function replaceMiddleware(array $middleware): static
+	{
+		$this->middleware = $middleware;
+
+		return $this;
+	}
+
+	/**
+	 * @internal
+	 * @param list<Before> $beforeHandlers
+	 */
+	public function setBeforeHandlers(array $beforeHandlers): static
+	{
+		$this->beforeHandlers = $beforeHandlers;
+
+		return $this;
+	}
+
+	/**
+	 * @internal
+	 * @param list<After> $afterHandlers
+	 */
+	public function setAfterHandlers(array $afterHandlers): static
+	{
+		$this->afterHandlers = $afterHandlers;
+
+		return $this;
 	}
 
 	public function name(): string
